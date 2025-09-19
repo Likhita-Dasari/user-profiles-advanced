@@ -1,38 +1,167 @@
-.App {
-  text-align: center;
+/* Add these styles to your existing App.css */
+
+.app-content {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.container {
+  background: transparent;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.user-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+  overflow: hidden;
+  height: 100%; /* Ensure all cards take full height */
   display: flex;
   flex-direction: column;
-  align-items: center;
+}
+
+.user-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.card-cover {
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 150px; /* Fixed height for cover */
 }
 
-.App-link {
-  color: #61dafb;
+.ant-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.ant-card-meta {
+  flex: 1;
+}
+
+.user-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  flex: 1;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: #666;
+  min-height: 24px; /* Consistent height for info items */
+}
+
+.info-item span {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.ant-card-actions {
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+  margin-top: auto; /* Push actions to bottom */
+}
+
+.ant-card-actions > li {
+  margin: 12px 0;
+  flex: 1;
+}
+
+.ant-btn {
+  border-radius: 6px;
+  font-weight: 500;
+  width: 100%; /* Make buttons full width */
+}
+
+/* Ensure consistent row layout */
+.ant-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -12px !important; /* Counteract gutter */
+}
+
+.ant-col {
+  padding: 12px !important; /* Add padding instead of margin */
+  display: flex; /* Make columns flex containers */
+}
+
+/* Specific column sizing for 3 cards per row */
+.ant-col-xs-24 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.ant-col-sm-12 {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+.ant-col-md-8 {
+  flex: 0 0 33.333333%;
+  max-width: 33.333333%;
+}
+
+.ant-col-lg-6 {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+/* For exactly 3 cards per row on desktop */
+@media (min-width: 992px) {
+  .ant-col-lg-6 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
   }
-  to {
-    transform: rotate(360deg);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card-cover {
+    min-height: 120px;
+    padding: 20px;
+  }
+  
+  .ant-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 20px;
+  }
+  
+  .info-item {
+    padding: 4px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .card-cover {
+    min-height: 100px;
+    padding: 16px;
+  }
+  
+  .user-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 }
